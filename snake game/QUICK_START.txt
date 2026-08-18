@@ -1,0 +1,211 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║   🐍 CYBER SNAKE - MULTIPLAYER MODE - QUICK START GUIDE 🎮                ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 1: INSTALL NODE.JS (ONE TIME ONLY)                                   │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  1. Go to: https://nodejs.org/                                            │
+│  2. Download LTS version                                                  │
+│  3. Install (click Next for all defaults)                                 │
+│  4. Open Command Prompt/Terminal                                          │
+│  5. Type: node --version                                                  │
+│     Should show: v18.16.0 or higher ✓                                     │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 2: INSTALL DEPENDENCIES (ONE TIME ONLY)                              │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  1. Open Command Prompt/Terminal                                          │
+│  2. Navigate to: d:\snake game                                            │
+│     Type: cd d:\snake game                                                │
+│                                                                            │
+│  3. Install packages:                                                     │
+│     Type: npm install                                                     │
+│                                                                            │
+│  ✓ Will show: added X packages in Y seconds                               │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 3: START THE SERVER                                                  │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  Option A: Run Batch File (EASIEST)                                       │
+│  ──────────────────────────────                                           │
+│  1. Double-click: run_server.bat                                          │
+│  2. Window opens and server starts                                        │
+│  3. See: "Server running on ws://localhost:3000" ✓                       │
+│                                                                            │
+│  Option B: Use Terminal                                                   │
+│  ──────────────────────────                                               │
+│  1. Open Command Prompt                                                   │
+│  2. cd d:\snake game                                                      │
+│  3. npm start                                                             │
+│  4. See: "Server running on ws://localhost:3000" ✓                       │
+│                                                                            │
+│  ⚠️  IMPORTANT: Keep this window open while playing!                     │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 4: START WEB SERVER                                                  │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  Option A: VS Code Live Server (EASIEST)                                  │
+│  ──────────────────────────────────────                                   │
+│  1. Open index.html in VS Code                                            │
+│  2. Right-click on index.html in Explorer                                │
+│  3. Select: "Open with Live Server"                                       │
+│  4. Browser opens: http://localhost:5500 ✓                               │
+│                                                                            │
+│  Option B: Python                                                         │
+│  ──────────────────                                                       │
+│  1. Open new Terminal window                                              │
+│  2. cd d:\snake game                                                      │
+│  3. python -m http.server 5500                                            │
+│  4. Open browser: http://localhost:5500 ✓                               │
+│                                                                            │
+│  Option C: Manual                                                         │
+│  ──────────────────                                                       │
+│  1. Open browser                                                          │
+│  2. Type: http://localhost:5500                                          │
+│  3. Press Enter ✓                                                         │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ STEP 5: PLAY MULTIPLAYER!                                                 │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  PLAYER 1 (HOST):                                                         │
+│  ─────────────────                                                        │
+│  1. Main Menu appears                                                     │
+│  2. Select Play Mode: "Multiplayer 🎮"                                    │
+│  3. Choose game mode and difficulty                                       │
+│  4. Click: "PLAY NOW 🚀"                                                 │
+│  5. See: Room ID and shareable link                                       │
+│  6. Wait for Player 2 to join...                                          │
+│                                                                            │
+│  PLAYER 2 (GUEST):                                                        │
+│  ──────────────────                                                       │
+│  1. Receive link from Player 1                                            │
+│  2. Click the link in browser                                             │
+│  3. Menu appears with same settings as Player 1                           │
+│  4. Click: "PLAY NOW 🚀"                                                 │
+│  5. Both snakes appear on board                                           │
+│  6. Game starts! 🎮                                                       │
+│                                                                            │
+│  CONTROLS:                                                                │
+│  ──────────                                                               │
+│  • Arrow Keys or WASD - Move your snake                                  │
+│  • P - Pause/Resume                                                       │
+│  • D-Pad buttons - Mobile controls                                        │
+│                                                                            │
+│  GAMEPLAY:                                                                │
+│  ──────────                                                               │
+│  • Green snake = You                                                      │
+│  • Magenta snake = Opponent                                               │
+│  • Eat the colorful items to grow                                         │
+│  • Don't hit walls or yourself                                            │
+│  • Last snake standing wins! 🏆                                           │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ COMMON ISSUES & FIXES                                                     │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│ ❌ "Failed to connect to multiplayer server"                             │
+│    → Make sure server is running (npm start)                              │
+│    → Check port 3000 is not blocked                                       │
+│                                                                            │
+│ ❌ "Node.js is not installed"                                             │
+│    → Download from https://nodejs.org/                                    │
+│    → Restart computer after installing                                    │
+│                                                                            │
+│ ❌ "Port 3000 already in use"                                             │
+│    → Close other Node.js terminals                                        │
+│    → Restart computer                                                     │
+│                                                                            │
+│ ❌ "Cannot find module 'ws'"                                              │
+│    → Run: npm install                                                     │
+│    → Make sure you're in d:\snake game directory                          │
+│                                                                            │
+│ ❌ "Opponent snake doesn't move"                                          │
+│    → Check network connection                                             │
+│    → Refresh page and try again                                           │
+│    → Make sure server is running                                          │
+│                                                                            │
+│ For more help, see README_MULTIPLAYER.md                                  │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ FILE LOCATIONS                                                            │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  Setup & Guides:                                                          │
+│  • MULTIPLAYER_SUMMARY.txt ............. What was added                  │
+│  • README_MULTIPLAYER.md .............. Full setup guide                  │
+│  • MULTIPLAYER_ALTERNATIVES.md ........ No-server options                │
+│  • QUICK_START.txt .................... This file                       │
+│                                                                            │
+│  Game Files:                                                              │
+│  • index.html ......................... Game UI                           │
+│  • game.js ............................ Game engine                       │
+│  • multiplayer.js ..................... Multiplayer logic                │
+│  • style.css .......................... Styling                           │
+│                                                                            │
+│  Server Files:                                                            │
+│  • server.js .......................... WebSocket server                  │
+│  • package.json ........................ Node.js dependencies             │
+│  • run_server.bat ..................... Windows launcher                 │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│ TIPS & TRICKS                                                             │
+├────────────────────────────────────────────────────────────────────────────┤
+│                                                                            │
+│  💡 Keep both windows open:                                               │
+│     - Terminal 1: npm start (WebSocket server)                            │
+│     - Terminal 2: python -m http.server 5500 (Web server)                │
+│     - VS Code: Open index.html for editing                               │
+│     - Browser: http://localhost:5500 (Game)                             │
+│                                                                            │
+│  💡 Share link easily:                                                    │
+│     - Copy link from game screen                                          │
+│     - Send via email, Discord, Telegram, etc.                             │
+│     - Friend opens link and clicks "PLAY NOW"                            │
+│                                                                            │
+│  💡 Playing on different computers:                                       │
+│     - Must be on same Wi-Fi network                                      │
+│     - Or set up cloud server (see MULTIPLAYER_ALTERNATIVES.md)            │
+│                                                                            │
+│  💡 Performance tips:                                                     │
+│     - Close other applications                                            │
+│     - Use Chrome/Edge for best performance                               │
+│     - Wired internet connection for best latency                         │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║  🚀 READY TO START?                                                       ║
+║                                                                            ║
+║  1. Open Command Prompt                                                   ║
+║  2. cd d:\snake game                                                      ║
+║  3. npm start                                                             ║
+║  4. Open http://localhost:5500                                           ║
+║  5. Select "Multiplayer 🎮"                                               ║
+║  6. PLAY! 🐍                                                              ║
+║                                                                            ║
+║  Questions? Check README_MULTIPLAYER.md                                   ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝

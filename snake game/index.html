@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Snake - Modern Web Arcade UI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top HUD Header -->
+        <header class="hud-header">
+            <div class="brand-title">
+                <span class="brand-icon">🐍</span> CYBER SNAKE
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-box">
+                    <span class="stat-label">Score</span>
+                    <span id="score-display" class="stat-value">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">High Score</span>
+                    <span id="highscore-display" class="stat-value high-score">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Multiplier</span>
+                    <span id="multiplier-display" class="stat-value">1x</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Gameplay Viewport -->
+        <main class="game-viewport">
+            <!-- Canvas Container -->
+            <div id="canvas-wrapper" class="canvas-wrapper">
+                <canvas id="gameCanvas" width="600" height="600"></canvas>
+
+                <!-- Overlay: Main Menu -->
+                <div id="menu-modal" class="modal-overlay active">
+                    <div class="modal-card">
+                        <h1 class="modal-title" style="color: var(--neon-cyan);">CYBER SNAKE</h1>
+                        <p class="modal-subtitle">Neon Arcade Snake Experience</p>
+
+                        <div class="options-group">
+                            <span class="option-label">Play Mode</span>
+                            <div class="radio-group">
+                                <div class="radio-btn selected" data-play-mode="single">Single Player</div>
+                                <div class="radio-btn" data-play-mode="multi">Multiplayer 🎮</div>
+                            </div>
+                        </div>
+
+                        <div class="options-group">
+                            <span class="option-label">Game Mode</span>
+                            <div class="radio-group">
+                                <div class="radio-btn selected" data-mode="classic">Classic</div>
+                                <div class="radio-btn" data-mode="nowalls">No Walls</div>
+                                <div class="radio-btn" data-mode="survival">Obstacles</div>
+                            </div>
+                        </div>
+
+                        <div class="options-group">
+                            <span class="option-label">Difficulty</span>
+                            <div class="radio-group">
+                                <div class="radio-btn" data-speed="110">Easy</div>
+                                <div class="radio-btn selected" data-speed="80">Medium</div>
+                                <div class="radio-btn" data-speed="50">Hard</div>
+                            </div>
+                        </div>
+
+                        <div id="room-display" style="display: none; margin: 12px 0; padding: 12px; background: rgba(0, 255, 136, 0.1); border-radius: 8px; border: 1px solid rgba(0, 255, 136, 0.2);">
+                        </div>
+
+                        <button id="start-btn" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+                            PLAY NOW 🚀
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Overlay: Pause Menu -->
+                <div id="pause-modal" class="modal-overlay">
+                    <div class="modal-card">
+                        <h2 class="modal-title" style="color: var(--neon-gold);">GAME PAUSED</h2>
+                        <p class="modal-subtitle">Press P or Resume to continue</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px;">
+                            <button id="resume-btn" class="btn btn-primary">RESUME GAME</button>
+                            <button id="restart-from-pause-btn" class="btn btn-secondary">RESTART</button>
+                            <button id="audio-toggle-btn" class="btn btn-secondary">🔊 SOUND: ON</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overlay: Game Over -->
+                <div id="gameover-modal" class="modal-overlay">
+                    <div class="modal-card">
+                        <h2 id="gameover-title" class="modal-title" style="color: var(--neon-pink);">GAME OVER</h2>
+                        <p id="gameover-reason" class="modal-subtitle">You hit a wall!</p>
+
+                        <div style="background: rgba(255,255,255,0.04); border-radius: 12px; padding: 16px; margin: 16px 0; text-align: left;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--text-muted);">Final Score</span>
+                                <span id="final-score" style="font-family: var(--font-heading); color: var(--neon-green); font-weight: 800;">0</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: var(--text-muted);">Snake Length</span>
+                                <span id="final-length" style="font-family: var(--font-heading); color: var(--text-main); font-weight: 700;">3</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: var(--text-muted);">Apples Eaten</span>
+                                <span id="final-apples" style="font-family: var(--font-heading); color: var(--neon-gold); font-weight: 700;">0</span>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 12px;">
+                            <button id="replay-btn" class="btn btn-primary" style="flex: 1;">PLAY AGAIN</button>
+                            <button id="menu-btn" class="btn btn-secondary">MAIN MENU</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls & Power-Up Side Panel -->
+            <aside class="side-panel">
+                <!-- Active Power-up Card -->
+                <div class="panel-card">
+                    <h3 class="panel-title">Active Power-up</h3>
+                    <div id="powerup-status" class="powerup-bar">
+                        <span id="powerup-icon" class="powerup-icon">🍎</span>
+                        <div class="powerup-info">
+                            <span id="powerup-name" class="powerup-name">None</span>
+                            <div class="powerup-timer-track">
+                                <div id="powerup-timer-fill" class="powerup-timer-fill" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Virtual D-Pad Touch/Mouse Controller -->
+                <div class="panel-card">
+                    <h3 class="panel-title" style="text-align: center;">Controls</h3>
+                    <div class="dpad-container">
+                        <button id="dpad-up" class="dpad-btn dpad-up">▲</button>
+                        <button id="dpad-left" class="dpad-btn dpad-left">◄</button>
+                        <button id="dpad-right" class="dpad-btn dpad-right">►</button>
+                        <button id="dpad-down" class="dpad-btn dpad-down">▼</button>
+                    </div>
+                </div>
+
+                <!-- Items Legend Card -->
+                <div class="panel-card">
+                    <h3 class="panel-title">Item Types</h3>
+                    <div class="legend-grid">
+                        <div class="legend-item"><span style="color: var(--neon-pink)">🍎</span> Apple (+10)</div>
+                        <div class="legend-item"><span style="color: var(--neon-gold)">⭐</span> Gold (+30)</div>
+                        <div class="legend-item"><span style="color: var(--neon-cyan)">⚡</span> Speed (2x)</div>
+                        <div class="legend-item"><span style="color: var(--neon-purple)">🧊</span> Slow Freeze</div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="multiplayer.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

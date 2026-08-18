@@ -1,0 +1,19 @@
+{
+  "name": "pinku-snake-multiplayer",
+  "version": "1.0.0",
+  "description": "Multiplayer Snake Game with WebSocket synchronization",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["snake", "game", "multiplayer", "websocket"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.14.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

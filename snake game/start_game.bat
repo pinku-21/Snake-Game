@@ -1,0 +1,3 @@
+@echo off
+echo Opening Cyber Snake Web UI Game in your browser...
+start "" "%~dp0index.html"
